@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Render Studio</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="ide-shell">
+    <!-- Top Bar (Mirip Zed) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <span class="project-badge" id="projectTitle">no-project-loaded</span>
+        <span class="status-dot" id="serverStatusDot" title="Server Ready"></span>
+      </div>
+
+      <div class="topbar-center">
+        <div class="command-pill">
+          <span class="prompt-symbol">$</span>
+          <input
+            type="text"
+            id="renderCommandInput"
+            value="npm run render"
+            spellcheck="false"
+            title="Perintah yang akan dijalankan saat tombol Render diklik"
+          />
+        </div>
+        <label class="install-toggle" title="Otomatis jalankan npm install jika node_modules belum ada">
+          <input type="checkbox" id="autoInstallCheck" checked />
+          <span>auto-install</span>
+        </label>
+      </div>
+
+      <div class="topbar-right">
+        <input type="file" id="zipFileInput" accept=".zip" hidden />
+        <button class="btn btn-secondary" id="uploadBtn">Upload ZIP</button>
+        <button class="btn btn-render" id="renderBtn" disabled>
+          <span class="play-icon">▶</span> Render
+        </button>
+        <button class="btn btn-stop" id="stopBtn" style="display: none;">
+          ■ Stop
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content Split: Editor/Preview (Kiri) + File Explorer (Kanan) -->
+    <div class="main-area">
+      <!-- Left Area: Code/Video Viewer + Bottom Terminal -->
+      <div class="left-pane">
+        <div class="editor-area" id="editorArea">
+          <!-- Tab bar jika ada file dibuka -->
+          <div class="editor-tabs" id="editorTabs" style="display: none;">
+            <span class="tab active" id="activeTabName"></span>
+          </div>
+
+          <!-- Empty state sebelum upload / pilih file -->
+          <div class="editor-empty" id="editorEmpty">
+            <div class="empty-card" id="dropZone">
+              <div class="empty-icon">⌘</div>
+              <h2>Upload project ZIP untuk mulai</h2>
+              <p>Tarik & lepas file <code>.zip</code> project animasi/video kamu ke sini, atau klik tombol <strong>Upload ZIP</strong> di kanan atas.</p>
+              <p class="hint">Proses render berjalan sepenuhnya di server — bukan di browser/perangkat kamu.</p>
+            </div>
+          </div>
+
+          <!-- Code Preview -->
+          <pre class="code-viewer" id="codeViewer" style="display: none;"><code id="codeContent"></code></pre>
+
+          <!-- Video / Media Preview -->
+          <div class="media-viewer" id="mediaViewer" style="display: none;"></div>
+        </div>
+
+        <!-- Bottom Terminal Dock (Mirip Zed Terminal) -->
+        <div class="terminal-dock">
+          <div class="terminal-header">
+            <div class="terminal-tab">
+              <span class="term-icon">&gt;_</span>
+              <span id="terminalTitle">server-console — sh</span>
+            </div>
+            <div class="terminal-actions">
+              <button class="term-btn" id="clearTermBtn" title="Bersihkan log">Clear</button>
+            </div>
+          </div>
+          <div class="terminal-body" id="terminalBody">
+            <div class="term-line muted">Server ready. Menunggu project ZIP diunggah...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: File Explorer (Mirip Zed) -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <span id="sidebarFolderName">PROJECT</span>
+          <button class="term-btn" id="refreshTreeBtn" title="Refresh struktur file" style="display: none;">↻</button>
+        </div>
+        <div class="file-tree" id="fileTree">
+          <div class="tree-empty">Belum ada file</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Status Bar -->
+    <footer class="statusbar">
+      <div class="status-left">
+        <span class="status-item" id="statusText">Idle</span>
+      </div>
+      <div class="status-right">
+        <span class="status-item">server-side execution</span>
+        <span class="status-item">SSE stream</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

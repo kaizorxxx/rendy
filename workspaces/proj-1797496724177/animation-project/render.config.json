@@ -1,0 +1,30 @@
+{
+  "name": "Kenapa Bawang Bikin Nangis",
+  "renderer": "threejs",
+  "version": "1.0.0",
+  "entry": "src/main.tsx",
+  "renderEntry": {
+    "url": "/?render=1",
+    "readyFlag": "window.__RENDER__.ready",
+    "renderFrame": "window.__RENDER__.renderFrame(frameIndex, fps)",
+    "info": "window.__RENDER__.info"
+  },
+  "output": {
+    "format": "mp4",
+    "resolution": "1080p",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "bitrate": "6Mbps",
+    "duration": "auto",
+    "durationFrames": 1785,
+    "durationSeconds": 59.5,
+    "durationSource": "src/data/narration.json",
+    "aspectRatio": "9:16",
+    "audio": "public/audio/narration.wav"
+  },
+  "scene": {
+    "type": "3d",
+    "preview": true
+  }
+}
